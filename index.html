@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ann</title>
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/t4f08Lfs/IMG-20251021-204444.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #1a3658 100%);
+            color: #e6f1ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-delay: -15s;
+        }
+
+        .shape:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 10%;
+            left: 50%;
+            animation-delay: -2s;
+        }
+
+        .shape:nth-child(6) {
+            width: 90px;
+            height: 90px;
+            top: 50%;
+            left: 30%;
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.1;
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg);
+                opacity: 0.15;
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg);
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0.1;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .message-card {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 107, 157, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 107, 157, 0.2);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: #8892b0;
+            letter-spacing: 1px;
+        }
+
+        .message-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .message-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .message-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #ccd6f6;
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 500;
+        }
+
+        .photo-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .photo-container img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+        }
+
+        .photo-caption {
+            font-style: italic;
+            margin-top: 10px;
+            color: #8892b0;
+            font-size: 0.9rem;
+        }
+
+        .hearts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #ff6b9d;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #8892b0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .message-card {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <div class="message-card">
+            <div class="header">
+                <h1>For (A)nn</h1>
+                <div class="date">October 2025</div>
+            </div>
+
+            <div class="message-section">
+                <p>Hey Ann, just wanted to let you know I got to my uncle's safely a little before 5.</p>
+                <p>As you already know, in a classic "me" fashion, I managed to send money to the wrong KCB account today 😅. I've contacted the bank—reversal is in process, but it might take 1-7 days. If the recipient denies it, I may have to pursue it legally. Just another day in the life, right? 💀</p>
+            </div>
+
+            <div class="message-section">
+                <h2>Thinking About Our Conversation</h2>
+                <p>I've been thinking about our conversation today—a lot.</p>
+                <p>Thank you for trusting me with your story. I don't take that lightly. Hearing about your past and what you've been through honestly made me want to track that guy down and ask him what the hell he was thinking.</p>
+                <p>Anyone who let you go was clearly missing out on someone special. You're a jackpot—a rare gem, and I'm not just saying that.</p>
+                <p>And about Njoki—I brought her up because I believe in being transparent, especially with someone I'm genuinely interested in. But just to be clear: I'm not talking to her, I don't want to, and frankly, I've got no space in my life for games or half-hearted connections.</p>
+                <p>My phone's usually drier than a math textbook, so you really don't have much to worry about 😂.</p>
+                <p>I only talk to one person at a time—and right now, I feel lucky it's you.</p>
+            </div>
+
+            <div class="message-section">
+                <h2>You're Beautiful</h2>
+                <p>I also meant what I said earlier—you're beautiful. That wasn't a line. It was a fact.</p>
+                <p>I'm pretty sure even Egon, Callitos, and Dante would back me up on that one 😂.</p>
+                
+                <div class="photo-container">
+                    <img src="https://i.postimg.cc/7LpzRZwC/Screenshot-2025-10-17-10-19-16-50-7352322957d4404136654ef4adb64504.jpg" alt="Photo of Ann">
+                    <div class="photo-caption">I meannn...</div>
+                </div>
+
+                <p>Speaking of Callitos…</p>
+                <p>I won't lie, the "may the best man win" line got me a little nervous. But if you need time, I respect that.</p>
+                <p>Just know—I plan on using these monthly dates to study hard and ace the finals next year 😎. Consider me already in revision mode. I also think I'm the best student, asking for extra tuition.😉</p>
+            </div>
+
+            <div class="message-section">
+                <h2>Lighter Things</h2>
+                <p>· I'm already looking forward to that letter you'll write me.</p>
+                <p>· I'd love to draw you sometime—if you're open to sending a few photos you like. And who knows… if things keep going this well, maybe I'll even paint a silhouette of us one day, when things get serious. (Whispers Amen)</p>
+                <p>· I haven't done this — a website, for a s.o before. You're the first. I like collecting romantic illustrations, so don't mind the one on the website's icon. (Though it's from a significant moment in spider verse)</p>
+            </div>
+
+            <div class="message-section">
+                <h2>One Last Thing</h2>
+                <p>I don't throw hearts around easily. In fact, I ration them, and I can count the people who have had the privilege.</p>
+                <p>But you had me breaking my own rules from day one…</p>
+                <p>So, here's 36 hearts—one for every "i" in your legendary "Hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii":</p>
+                
+                <div class="hearts">
+                    <!-- 36 hearts will be generated by JavaScript -->
+                </div>
+
+                <p>Sorry if I reached out a little later than expected.</p>
+            </div>
+
+            <div class="signature">
+                Talk soon,<br>
+                Alexander.
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ for Ann
+        </div>
+    </div>
+
+    <script>
+        // Generate 36 hearts
+        const heartsContainer = document.querySelector('.hearts');
+        for (let i = 0; i < 36; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+  </html>
